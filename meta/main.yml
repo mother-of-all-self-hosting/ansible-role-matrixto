@@ -2,9 +2,9 @@
 galaxy_info:
   author: Suguru Hirahara
   company: progressiv
-  role_name: nocdnbs
+  role_name: matrixto
   namespace: progressiv
-  description: noCDNbs
+  description: Matrix.to
   platforms:
     - name: Debian
       versions:

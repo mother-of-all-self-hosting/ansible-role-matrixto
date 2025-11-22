@@ -5,9 +5,9 @@ SPDX-FileCopyrightText: 2025 Suguru Hirahara
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# noCDNbs Ansible role
+# Matrix.to Ansible role
 
-This is an [Ansible](https://www.ansible.com/) role which installs [noCDNbs](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az3HEG7KePQVAbZXSdn7tGNb7FVDqL) (a fork of [the original repository](https://git.private.coffee/PrivateCoffee/nocdnbs)) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [Matrix.to](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az3HEG7KePQVAbZXSdn7tGNb7FVDqL) (a fork of [the original repository](https://git.private.coffee/PrivateCoffee/matrixto)) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
 This role *implicitly* depends on:
 
@@ -16,7 +16,7 @@ This role *implicitly* depends on:
 
 Check [defaults/main.yml](defaults/main.yml) for the full list of supported options.
 
-💡 See this [document](docs/configuring-nocdnbs.md) for details about setting up the service with this role.
+💡 See this [document](docs/configuring-matrixto.md) for details about setting up the service with this role.
 
 ## Development
 

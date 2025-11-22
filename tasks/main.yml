@@ -4,24 +4,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Perform noCDNbs installation tasks
-  when: nocdnbs_enabled | bool
+- name: Perform Matrix.to installation tasks
+  when: matrixto_enabled | bool
   tags:
     - setup-all
-    - setup-nocdnbs
+    - setup-matrixto
     - install-all
-    - install-nocdnbs
+    - install-matrixto
   block:
-    - name: Validate noCDNbs configuration
+    - name: Validate Matrix.to configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
-    - name: Install noCDNbs
+    - name: Install Matrix.to
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
-- name: Perform noCDNbs uninstallation tasks
-  when: not nocdnbs_enabled | bool
+- name: Perform Matrix.to uninstallation tasks
+  when: not matrixto_enabled | bool
   tags:
     - setup-all
-    - setup-nocdnbs
+    - setup-matrixto
   block:
-    - name: Uninstall noCDNbs
+    - name: Uninstall Matrix.to
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"
