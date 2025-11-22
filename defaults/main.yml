@@ -14,7 +14,7 @@ matrixto_enabled: true
 matrixto_identifier: matrixto
 matrixto_base_path: "/{{ matrixto_identifier }}"
 
-matrixto_version: v2025.10.0
+matrixto_version: 1.2.17-1
 
 matrixto_uid: ""
 matrixto_gid: ""
@@ -40,7 +40,7 @@ matrixto_container_image_force_pull: "{{ matrixto_container_image.endswith(':lat
 
 matrixto_container_image_self_build: true
 matrixto_container_image_self_build_name: "shirahara/matrixto:{{ matrixto_container_image_self_build_repo_version }}"
-matrixto_container_image_self_build_repo: "https://seed.radicle.garden/z3HEG7KePQVAbZXSdn7tGNb7FVDqL.git"
+matrixto_container_image_self_build_repo: "https://seed.radicle.garden/z3Re1EQbd186vUQDwHByYiLadsVWY.git"
 matrixto_container_image_self_build_repo_version: "{{ matrixto_version if matrixto_version != 'latest' else 'main' }}"
 matrixto_container_image_self_build_src_files_path: "{{ matrixto_base_path }}/docker-src"
 
