@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Perform noCDNbs installation tasks
+  when: nocdnbs_enabled | bool
+  tags:
+    - setup-all
+    - setup-nocdnbs
+    - install-all
+    - install-nocdnbs
+  block:
+    - name: Validate noCDNbs configuration
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
+    - name: Install noCDNbs
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
+
+- name: Perform noCDNbs uninstallation tasks
+  when: not nocdnbs_enabled | bool
+  tags:
+    - setup-all
+    - setup-nocdnbs
+  block:
+    - name: Uninstall noCDNbs
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"

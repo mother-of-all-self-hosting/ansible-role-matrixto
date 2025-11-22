@@ -1,0 +1,59 @@
+{#
+SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+SPDX-FileCopyrightText: 2025 Suguru Hirahara
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+#}
+
+{% if nocdnbs_container_labels_traefik_enabled %}
+traefik.enable=true
+
+{% if nocdnbs_container_labels_traefik_docker_network %}
+traefik.docker.network={{ nocdnbs_container_labels_traefik_docker_network }}
+{% endif %}
+
+{% set middlewares = [] %}
+
+{% if nocdnbs_container_labels_traefik_path_prefix != '/' %}
+traefik.http.middlewares.{{ nocdnbs_identifier }}-slashless-redirect.redirectregex.regex=^({{ nocdnbs_container_labels_traefik_path_prefix | quote }})$
+traefik.http.middlewares.{{ nocdnbs_identifier }}-slashless-redirect.redirectregex.replacement=${1}/
+{% set middlewares = middlewares + [nocdnbs_identifier + '-slashless-redirect'] %}
+{% endif %}
+
+{% if nocdnbs_container_labels_traefik_path_prefix != '/' %}
+traefik.http.middlewares.{{ nocdnbs_identifier }}-strip-prefix.stripprefix.prefixes={{ nocdnbs_container_labels_traefik_path_prefix }}
+{% set middlewares = middlewares + [nocdnbs_identifier + '-strip-prefix'] %}
+{% endif %}
+
+{% if nocdnbs_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
+{% for name, value in nocdnbs_container_labels_traefik_additional_request_headers.items() %}
+traefik.http.middlewares.{{ nocdnbs_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [nocdnbs_identifier + '-add-request-headers'] %}
+{% endif %}
+
+{% if nocdnbs_container_labels_traefik_additional_response_headers.keys() | length > 0 %}
+{% for name, value in nocdnbs_container_labels_traefik_additional_response_headers.items() %}
+traefik.http.middlewares.{{ nocdnbs_identifier }}-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [nocdnbs_identifier + '-add-response-headers'] %}
+{% endif %}
+
+traefik.http.routers.{{ nocdnbs_identifier }}.rule={{ nocdnbs_container_labels_traefik_rule }}
+{% if nocdnbs_container_labels_traefik_priority | int > 0 %}
+traefik.http.routers.{{ nocdnbs_identifier }}.priority={{ nocdnbs_container_labels_traefik_priority }}
+{% endif %}
+traefik.http.routers.{{ nocdnbs_identifier }}.service={{ nocdnbs_identifier }}
+{% if middlewares | length > 0 %}
+traefik.http.routers.{{ nocdnbs_identifier }}.middlewares={{ middlewares | join(',') }}
+{% endif %}
+traefik.http.routers.{{ nocdnbs_identifier }}.entrypoints={{ nocdnbs_container_labels_traefik_entrypoints }}
+traefik.http.routers.{{ nocdnbs_identifier }}.tls={{ nocdnbs_container_labels_traefik_tls | to_json }}
+{% if nocdnbs_container_labels_traefik_tls %}
+traefik.http.routers.{{ nocdnbs_identifier }}.tls.certResolver={{ nocdnbs_container_labels_traefik_tls_certResolver }}
+{% endif %}
+
+traefik.http.services.{{ nocdnbs_identifier }}.loadbalancer.server.port={{ nocdnbs_container_http_port }}
+{% endif %}
+
+{{ nocdnbs_container_labels_additional_labels }}
