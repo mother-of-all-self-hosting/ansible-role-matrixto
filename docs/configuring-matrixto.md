@@ -20,7 +20,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 This is an [Ansible](https://www.ansible.com/) role which installs [Matrix.to](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az3Re1EQbd186vUQDwHByYiLadsVWY) (a fork of [the original repository](https://github.com/matrix-org/matrix.to)) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-Matrix.to allows you to use cdnjs without exposing your IP address, browsing habits, and other browser fingerprinting data to Cloudflare.
+Matrix.to is a redirection service for the Matrix ecosystem which enables users to share links to Matrix entities freely.
 
 See the project's [documentation](https://app.radicle.xyz/nodes/seed.radicle.garden/rad%3Az4MgJseWRZ9FL3Mh6ASufmi1RJoVh/tree/README.md) to learn what Matrix.to does and why it might be useful to you.
 
