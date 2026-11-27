@@ -16,8 +16,8 @@ matrixto_base_path: "/{{ matrixto_identifier }}"
 
 matrixto_version: 794e6946be746908d91691600e8a2690a2ca3e5c
 
-matrixto_uid: ""
-matrixto_gid: ""
+matrixto_uid: 1000
+matrixto_gid: 1000
 
 # The scheme used for serving Matrix.to.
 matrixto_scheme: https
