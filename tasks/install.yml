@@ -4,110 +4,110 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Ensure noCDNbs path exists
+- name: Ensure Matrix.to path exists
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
     mode: "0750"
-    owner: "{{ nocdnbs_uid }}"
-    group: "{{ nocdnbs_gid }}"
+    owner: "{{ matrixto_uid }}"
+    group: "{{ matrixto_gid }}"
   with_items:
-    - "{{ nocdnbs_base_path }}"
+    - "{{ matrixto_base_path }}"
 
-- name: Ensure noCDNbs support files installed
+- name: Ensure Matrix.to support files installed
   ansible.builtin.template:
     src: "{{ role_path }}/templates/{{ item }}.j2"
-    dest: "{{ nocdnbs_base_path }}/{{ item }}"
+    dest: "{{ matrixto_base_path }}/{{ item }}"
     mode: "0640"
-    owner: "{{ nocdnbs_uid }}"
-    group: "{{ nocdnbs_gid }}"
+    owner: "{{ matrixto_uid }}"
+    group: "{{ matrixto_gid }}"
   with_items:
     - env
     - labels
-  register: nocdnbs_support_files_result
+  register: matrixto_support_files_result
 
-- name: Ensure noCDNbs repository is present on self-build
+- name: Ensure Matrix.to repository is present on self-build
   ansible.builtin.git:
-    repo: "{{ nocdnbs_container_image_self_build_repo }}"
-    version: "{{ nocdnbs_container_image_self_build_repo_version }}"
-    dest: "{{ nocdnbs_container_image_self_build_src_files_path }}"
+    repo: "{{ matrixto_container_image_self_build_repo }}"
+    version: "{{ matrixto_container_image_self_build_repo_version }}"
+    dest: "{{ matrixto_container_image_self_build_src_files_path }}"
     force: "yes"
-  register: nocdnbs_git_pull_results
+  register: matrixto_git_pull_results
 
-- name: Ensure noCDNbs files for building container image installed
+- name: Ensure Matrix.to files for building container image installed
   ansible.builtin.template:
     src: "{{ role_path }}/templates/{{ item }}.j2"
-    dest: "{{ nocdnbs_container_image_self_build_src_files_path }}/{{ item }}"
+    dest: "{{ matrixto_container_image_self_build_src_files_path }}/{{ item }}"
     mode: "0640"
-    owner: "{{ nocdnbs_uid }}"
-    group: "{{ nocdnbs_gid }}"
+    owner: "{{ matrixto_uid }}"
+    group: "{{ matrixto_gid }}"
   with_items:
     - Dockerfile
-  register: nocdnbs_installation_dockerfile_results
+  register: matrixto_installation_dockerfile_results
 
-- name: Ensure noCDNbs files for running the service installed
+- name: Ensure Matrix.to files for running the service installed
   ansible.builtin.template:
     src: "{{ role_path }}/templates/{{ item }}.j2"
-    dest: "{{ nocdnbs_container_image_self_build_src_files_path }}/{{ item }}"
+    dest: "{{ matrixto_container_image_self_build_src_files_path }}/{{ item }}"
     mode: "0644"
-    owner: "{{ nocdnbs_uid }}"
-    group: "{{ nocdnbs_gid }}"
+    owner: "{{ matrixto_uid }}"
+    group: "{{ matrixto_gid }}"
     force: true # overwrite the original file
   with_items:
     - requirements.txt
 
-- name: Ensure noCDNbs container image is built
+- name: Ensure Matrix.to container image is built
   community.docker.docker_image_build:
-    name: "{{ nocdnbs_container_image_self_build_name }}"
+    name: "{{ matrixto_container_image_self_build_name }}"
     dockerfile: Dockerfile
-    path: "{{ nocdnbs_container_image_self_build_src_files_path }}"
+    path: "{{ matrixto_container_image_self_build_src_files_path }}"
     pull: true
     rebuild: >-
       {{
         'always' if
-          nocdnbs_git_pull_results.changed | default(false)
-          or nocdnbs_installation_dockerfile_results.changed | default(false)
+          matrixto_git_pull_results.changed | default(false)
+          or matrixto_installation_dockerfile_results.changed | default(false)
         else 'never'
       }}
-  register: nocdnbs_container_image_build_result
+  register: matrixto_container_image_build_result
 
-- name: Ensure noCDNbs container network is created via community.docker.docker_network
+- name: Ensure Matrix.to container network is created via community.docker.docker_network
   when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
   community.docker.docker_network:
     enable_ipv6: "{{ devture_systemd_docker_base_ipv6_enabled }}"
-    name: "{{ nocdnbs_container_network }}"
+    name: "{{ matrixto_container_network }}"
     driver: bridge
     driver_options: "{{ devture_systemd_docker_base_container_networks_driver_options }}"
-  register: nocdnbs_network_creation_result
+  register: matrixto_network_creation_result
 
-- name: Ensure noCDNbs container network is created via ansible.builtin.command
+- name: Ensure Matrix.to container network is created via ansible.builtin.command
   when: devture_systemd_docker_base_container_network_creation_method == 'command'
   ansible.builtin.command:
     cmd: >-
       {{ devture_systemd_docker_base_host_command_docker }} network create
       {% if devture_systemd_docker_base_ipv6_enabled %}--ipv6{% endif %}
       {{ devture_systemd_docker_base_container_networks_driver_options_string }}
-      {{ nocdnbs_container_network }}
-  register: nocdnbs_network_creation_result
-  changed_when: nocdnbs_network_creation_result.rc == 0
-  failed_when: nocdnbs_network_creation_result.rc != 0 and 'already exists' not in nocdnbs_network_creation_result.stderr
+      {{ matrixto_container_network }}
+  register: matrixto_network_creation_result
+  changed_when: matrixto_network_creation_result.rc == 0
+  failed_when: matrixto_network_creation_result.rc != 0 and 'already exists' not in matrixto_network_creation_result.stderr
 
-- name: Ensure noCDNbs systemd service is present
+- name: Ensure Matrix.to systemd service is present
   ansible.builtin.template:
-    src: "{{ role_path }}/templates/systemd/nocdnbs.service.j2"
-    dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ nocdnbs_identifier }}.service"
+    src: "{{ role_path }}/templates/systemd/matrixto.service.j2"
+    dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ matrixto_identifier }}.service"
     mode: "0644"
-  register: nocdnbs_systemd_service_result
+  register: matrixto_systemd_service_result
 
-- name: Determine whether the noCDNbs container is stale
+- name: Determine whether the Matrix.to container is stale
   ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
 
-- name: Determine whether noCDNbs needs a restart
+- name: Determine whether Matrix.to needs a restart
   ansible.builtin.set_fact:
-    nocdnbs_restart_necessary: >-
+    matrixto_restart_necessary: >-
       {{
-        nocdnbs_support_files_result.changed | default(false)
-        or nocdnbs_systemd_service_result.changed | default(false)
-        or nocdnbs_container_image_build_result.changed | default(false)
-        or nocdnbs_container_stale | bool
+        matrixto_support_files_result.changed | default(false)
+        or matrixto_systemd_service_result.changed | default(false)
+        or matrixto_container_image_build_result.changed | default(false)
+        or matrixto_container_stale | bool
       }}

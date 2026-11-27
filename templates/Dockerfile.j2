@@ -16,6 +16,6 @@ COPY . .
 
 ENV FLASK_APP=app.py
 
-EXPOSE {{ nocdnbs_container_http_port }}
+EXPOSE {{ matrixto_container_http_port }}
 
-CMD ["gunicorn", "-b", "0.0.0.0:{{ nocdnbs_container_http_port }}", "app:app"]
+CMD ["gunicorn", "-b", "0.0.0.0:{{ matrixto_container_http_port }}", "app:app"]

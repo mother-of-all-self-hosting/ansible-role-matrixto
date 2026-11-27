@@ -10,7 +10,7 @@ dependency:
 driver:
   name: docker
 platforms:
-  - name: nocdnbs-${MOLECULE_DISTRO:-ubuntu2604}-default
+  - name: matrixto-${MOLECULE_DISTRO:-ubuntu2604}-default
     image: "geerlingguy/docker-${MOLECULE_DISTRO:-ubuntu2604}-ansible:latest"
     command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
@@ -34,16 +34,16 @@ provisioner:
     group_vars:
       all:
         # Helper variables
-        nocdnbs_debug_service_enabled: false
-        nocdnbs_restarts_check_enabled: true
+        matrixto_debug_service_enabled: false
+        matrixto_restarts_check_enabled: true
 
-        # Variables for noCDNbs
-        nocdnbs_uid: 1000
-        nocdnbs_gid: 1000
-        nocdnbs_scheme: http
-        nocdnbs_hostname: localhost
-        nocdnbs_container_labels_traefik_enabled: false
-        nocdnbs_container_http_host_bind_port: 8080
+        # Variables for Matrix.to
+        matrixto_uid: 1000
+        matrixto_gid: 1000
+        matrixto_scheme: http
+        matrixto_hostname: localhost
+        matrixto_container_labels_traefik_enabled: false
+        matrixto_container_http_host_bind_port: 8080
   env:
     # Workaround for https://github.com/ansible/molecule/issues/4391
     ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..:/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:~/.ansible/roles
@@ -57,7 +57,7 @@ scenario:
     - create
     - prepare
     - converge
-    # Disable idempotence test for now due to /nocdnbs/docker-src being changed every time
+    # Disable idempotence test for now due to /matrixto/docker-src being changed every time
     # - idempotence
     - side_effect
     - verify
