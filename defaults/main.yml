@@ -7,14 +7,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-# Project source code URL: https://git.private.coffee/PrivateCoffee/matrixto
+# Project source code URL: https://github.com/matrix-org/matrix.to
 
 matrixto_enabled: true
 
 matrixto_identifier: matrixto
 matrixto_base_path: "/{{ matrixto_identifier }}"
 
-matrixto_version: 2096249f93e591804b7188640858399a87fc4b49
+matrixto_version: 794e6946be746908d91691600e8a2690a2ca3e5c
 
 matrixto_uid: ""
 matrixto_gid: ""
@@ -33,8 +33,8 @@ matrixto_hostname: ""
 matrixto_path_prefix: /
 
 # NOTE: the Docker image is not provided by the developers
-matrixto_container_image_self_build_name: "privatecoffee/matrixto:{{ matrixto_container_image_self_build_repo_version }}"
-matrixto_container_image_self_build_repo: "https://git.private.coffee/PrivateCoffee/matrixto.git"
+matrixto_container_image_self_build_name: "matrixorg/matrixto:{{ matrixto_container_image_self_build_repo_version }}"
+matrixto_container_image_self_build_repo: "https://github.com/matrix-org/matrix.to.git"
 matrixto_container_image_self_build_repo_version: "{{ matrixto_version if matrixto_version != 'latest' else 'main' }}"
 matrixto_container_image_self_build_src_files_path: "{{ matrixto_base_path }}/docker-src"
 
