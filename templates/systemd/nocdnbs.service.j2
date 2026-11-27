@@ -1,0 +1,61 @@
+{#
+SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+SPDX-FileCopyrightText: 2024 Nikita Chernyi
+SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+#}
+
+[Unit]
+Description=noCDNbs ({{ nocdnbs_identifier }})
+{% for service in nocdnbs_systemd_required_services_list %}
+Requires={{ service }}
+After={{ service }}
+{% endfor %}
+{% for service in nocdnbs_systemd_wanted_services_list %}
+Wants={{ service }}
+{% endfor %}
+DefaultDependencies=no
+
+[Service]
+Type=simple
+Environment="HOME={{ devture_systemd_docker_base_systemd_unit_home_path }}"
+ExecStartPre={{ devture_systemd_docker_base_host_command_sh }} -c '{{ nocdnbs_container_cleanup_command | trim | replace("\n", " ") }}'
+
+ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
+      --rm \
+      --name={{ nocdnbs_identifier }} \
+      --log-driver=none \
+      --user={{ nocdnbs_uid }}:{{ nocdnbs_gid }} \
+      --cap-drop=ALL \
+      --read-only \
+      --network={{ nocdnbs_container_network }} \
+      {% if nocdnbs_container_http_host_bind_port %}
+      -p {{ nocdnbs_container_http_host_bind_port }}:{{ nocdnbs_container_http_port }} \
+      {% endif %}
+      --env-file={{ nocdnbs_base_path }}/env \
+      --label-file={{ nocdnbs_base_path }}/labels \
+      --tmpfs=/tmp:rw,noexec,nosuid,size={{ nocdnbs_container_tmpfs_tmp_size }} \
+      {% for arg in nocdnbs_container_extra_arguments %}
+      {{ arg }} \
+      {% endfor %}
+      {{ nocdnbs_container_image_self_build_name }} \
+      {% for arg in nocdnbs_process_extra_arguments %}
+      {{ arg }} \
+      {% endfor %}
+
+{% for network in nocdnbs_container_additional_networks %}
+ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} network connect {{ network }} {{ nocdnbs_identifier }}
+{% endfor %}
+
+ExecStart={{ devture_systemd_docker_base_host_command_docker }} start --attach {{ nocdnbs_identifier }}
+
+ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} stop -t {{ devture_systemd_docker_base_container_stop_grace_time_seconds }} {{ nocdnbs_identifier }} 2>/dev/null || true'
+ExecStop=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_systemd_docker_base_host_command_docker }} rm {{ nocdnbs_identifier }} 2>/dev/null || true'
+
+Restart=always
+RestartSec=30
+SyslogIdentifier={{ nocdnbs_identifier }}
+
+[Install]
+WantedBy=multi-user.target
