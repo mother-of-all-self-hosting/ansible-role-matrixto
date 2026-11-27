@@ -3,7 +3,7 @@ galaxy_info:
   author: Suguru Hirahara
   company: progressiv
   role_name: matrixto
-  namespace: progressiv
+  namespace: mash
   description: Matrix.to
   platforms:
     - name: Debian
