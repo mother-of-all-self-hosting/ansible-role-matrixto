@@ -1,6 +1,7 @@
 {#
 SPDX-FileCopyrightText: 2023 Slavi Pantaleev
 SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
+SPDX-FileCopyrightText: 2026 spatterIight
 
 SPDX-License-Identifier: AGPL-3.0-or-later
 #}
@@ -20,7 +21,7 @@ traefik.http.middlewares.{{ matrixto_identifier }}-basic-auth.basicauth.users={{
 {% endif %}
 
 {% if matrixto_container_labels_traefik_path_prefix != '/' %}
-traefik.http.middlewares.{{ matrixto_identifier }}-slashless-redirect.redirectregex.regex=^({{ matrixto_container_labels_traefik_path_prefix | quote }})$
+traefik.http.middlewares.{{ matrixto_identifier }}-slashless-redirect.redirectregex.regex=^(https?://[^/]+{{ matrixto_container_labels_traefik_path_prefix | regex_escape }})$
 traefik.http.middlewares.{{ matrixto_identifier }}-slashless-redirect.redirectregex.replacement=${1}/
 {% set middlewares = middlewares + [matrixto_identifier + '-slashless-redirect'] %}
 {% endif %}
