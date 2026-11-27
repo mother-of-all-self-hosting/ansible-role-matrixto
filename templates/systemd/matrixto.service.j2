@@ -22,13 +22,15 @@ Type=simple
 Environment="HOME={{ devture_systemd_docker_base_systemd_unit_home_path }}"
 ExecStartPre={{ devture_systemd_docker_base_host_command_sh }} -c '{{ matrixto_container_cleanup_command | trim | replace("\n", " ") }}'
 
+{#
+  Matrix.to runs only with writable filesystem.
+#}
 ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --rm \
       --name={{ matrixto_identifier }} \
       --log-driver=none \
       --user={{ matrixto_uid }}:{{ matrixto_gid }} \
       --cap-drop=ALL \
-      --read-only \
       --network={{ matrixto_container_network }} \
       {% if matrixto_container_http_host_bind_port %}
       -p {{ matrixto_container_http_host_bind_port }}:{{ matrixto_container_http_port }} \
