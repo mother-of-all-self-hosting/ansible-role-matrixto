@@ -9,7 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 ✨👾 *This role is developed on [Radicle](https://radicle.dev), a peer-to-peer code collaboration stack built on Git.*
 
-This is an [Ansible](https://www.ansible.com/) role which installs [Matrix.to](https://git.private.coffee/PrivateCoffee/matrixto) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [Matrix.to](https://github.com/matrix-org/matrix.to) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
 This role *implicitly* depends on:
 
@@ -33,7 +33,7 @@ Please follow [this "Getting Started" guide](https://radicle.dev/guides/quick-st
 You can clone the repository by running the command below:
 
 ```sh
-rad clone rad:z8vyzN3a8DmwhcUq3949SihKd1Wh
+rad clone rad:z2f6KBw91HXLTLiqchB2R9R5DQiPs
 ```
 
 💡 When you only want to "seed" a repository and have no interest in contributing code, you can still be a repository’s friend with the `rad seed` command. This is Radicle’s version of a ⭐ *star* or 👍 *like*, where you care by sharing it with others on the network.
