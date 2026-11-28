@@ -42,6 +42,7 @@
               {{ matrixto_container_network }}
           register: matrixto_network_deletion_result
           changed_when: matrixto_container_network in matrixto_network_deletion_result.stdout
+          failed_when: matrixto_network_deletion_result.rc != 0 and 'not found' not in matrixto_network_deletion_result.stderr
 
     - name: Ensure Matrix.to path does not exist
       ansible.builtin.file:
