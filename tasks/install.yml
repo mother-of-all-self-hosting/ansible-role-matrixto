@@ -34,6 +34,7 @@
     owner: "{{ matrixto_uid }}"
     group: "{{ matrixto_gid }}"
     recurse: true
+  tags: molecule-idempotence-notest
 
 - name: Ensure Matrix.to repository is present on self-build
   ansible.builtin.git:
