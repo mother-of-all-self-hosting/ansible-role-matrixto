@@ -121,6 +121,8 @@
       {{
         matrixto_support_files_result.changed | default(false)
         or matrixto_container_image_build_result.changed | default(false)
+        or matrixto_network_creation_result_ansible_module.changed | default(false)
+        or matrixto_network_creation_result_command.changed | default(false)
         or matrixto_systemd_service_result.changed | default(false)
         or matrixto_container_stale | bool
       }}
