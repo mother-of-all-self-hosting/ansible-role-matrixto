@@ -120,7 +120,7 @@
     matrixto_restart_necessary: >-
       {{
         matrixto_support_files_result.changed | default(false)
-        or matrixto_systemd_service_result.changed | default(false)
         or matrixto_container_image_build_result.changed | default(false)
+        or matrixto_systemd_service_result.changed | default(false)
         or matrixto_container_stale | bool
       }}
